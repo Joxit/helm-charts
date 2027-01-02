@@ -88,10 +88,10 @@ helm upgrade --install docker-registry-ui joxit/docker-registry-ui
 | `ui.resources` | `{}` | The resource settings for user interface pod. |
 | `ui.nodeSelector` | `{}` | Optional YAML string to specify a nodeSelector config. |
 | `ui.tolerations` | `[]` | Optional YAML string to specify tolerations. |
-| `ui.podDisruptionBudget` | `[]` | Optional YAML string to specify PodDisruptionBudget - needs either `minAvailable` or `maxUnavailable`. |
 | `ui.affinity` | `{}` | This value defines the [affinity](https://kubernetes.io/docs/concepts/configuration/assign-pod-node/#affinity-and-anti-affinity) for server pods. |
 | `ui.annotations` | `{}` | Annotations to apply to the user interface deployment. |
 | `ui.additionalSpec` | `{}` | Optional YAML string that will be appended to the deployment spec. |
+| `ui.podDisruptionBudget` | `[]` | Optional YAML string to specify PodDisruptionBudget - needs either `minAvailable` or `maxUnavailable`. |
 | `ui.service.type` | `ClusterIP` | Type of service: `LoadBalancer`, `ClusterIP` or `NodePort`. If using `NodePort` service type, you must set the desired `nodePorts` setting below. |
 | `ui.service.port` | `80` | Ports that will be exposed on the service |
 | `ui.service.targetPort` | `80` | The port to listhen on the container. If under 1024, the user must be root |
@@ -118,11 +118,11 @@ helm upgrade --install docker-registry-ui joxit/docker-registry-ui
 | `registry.resources` | `{}` | The resource settings for registry server pod. |
 | `registry.nodeSelector` | `{}` | Optional YAML string to specify a nodeSelector config. |
 | `registry.tolerations` | `[]` | Optional YAML string to specify tolerations. |
-| `registry.podDisruptionBudget` | `[]` | Optional YAML string to specify PodDisruptionBudget - needs either `minAvailable` or `maxUnavailable`. |
 | `registry.affinity` | `{}` | This value defines the [affinity](https://kubernetes.io/docs/concepts/configuration/assign-pod-node/#affinity-and-anti-affinity) for server pods. |
 | `registry.annotations` | `{}` | Annotations to apply to the registry server deployment. |
 | `registry.additionalSpec` | `{}` | Optional YAML string that will be appended to the deployment spec. |
 | `registry.extraEnv` | `[]` | Extra Environmental Variables for Registry |
+| `registry.podDisruptionBudget` | `[]` | Optional YAML string to specify PodDisruptionBudget - needs either `minAvailable` or `maxUnavailable`. |
 | `registry.auth.basic.enabled` | `false` | Enable basic auth for Registry. |
 | `registry.auth.basic.realm` | `Docker registry` | Basic auth realm. |
 | `registry.auth.basic.htpasswdPath` | `/etc/docker/registry/auth/htpasswd` | Full path for htpasswd file. Note that filename should match the secret key. |
