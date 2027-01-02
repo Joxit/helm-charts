@@ -20,6 +20,11 @@ jobs:
         cargo install --path=helm-docs
         helm-docs readme charts/docker-registry-ui/ -w
         helm-docs check charts/docker-registry-ui/
+        git add charts/docker-registry-ui/
+        if [ -n "$(git diff --name-only --cached)" ]; then
+          git commit -m 'docs: auto update documentation'
+          git push origin main
+        fi
 
     - name: Install Helm
       uses: azure/setup-helm@v1
